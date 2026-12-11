@@ -82,6 +82,20 @@ sudo make install
 No definas `GTK_IM_MODULE` ni `QT_IM_MODULE` en Wayland: Plasma no los
 necesita.
 
+## Tema visual
+
+`make theme` instala un tema de fcitx5 que sigue los colores de KDE: un panel
+translúcido con desenfoque de KWin y esquinas redondeadas, y la variante
+elegida con un fondo de acento tenue y contorno. Hay versión oscura y clara,
+y cambia sola con el modo del sistema. Los prototipos están en
+`design/mockups.html` (se eligió la propuesta B con el tamaño de la C).
+
+fcitx5 solo aplica el acento del sistema a fondos planos, que tienen esquinas
+cuadradas. Por eso el color se incrusta en las imágenes. Si cambias el color
+de acento o el esquema de colores, vuelve a ejecutar `make theme`.
+`make theme-uninstall` lo quita y restaura la configuración anterior de
+Classic UI.
+
 ## Ajustes
 
 Ve a **Configuración del sistema ▸ Teclado ▸ Método de entrada ▸ Configurar

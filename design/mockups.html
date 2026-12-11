@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Accent Hold · prototipos de diseño</title>
+<style>
+  /* Colores leídos de tu sistema: esquema Carl (kdeglobals) y tema de Plasma Carl. */
+  :root {
+    --accent: #3c78ff;          /* Colors:Selection BackgroundNormal */
+    --accent-plasma: #7040ff;   /* Carl plasma DecorationFocus */
+    --surface: #111216;         /* Window/View BackgroundNormal */
+    --surface-2: #16181d;       /* Button BackgroundNormal */
+    --fg: #fcfdfd;
+    --fg-dim: #bdc3c7;
+    --border: rgba(255,255,255,.08);
+    --font: "Noto Sans", "Segoe UI", sans-serif;
+  }
+  body.light {
+    --surface: #f7f8fa;
+    --surface-2: #ffffff;
+    --fg: #232629;
+    --fg-dim: #707b84;
+    --border: rgba(0,0,0,.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--font); color: #fcfdfd;
+    background: #0b0c0f url("file:///home/elian/.local/share/wallpapers/Carl/contents/images/3840x2160.png") center/cover fixed;
+    min-height: 100vh;
+  }
+  header {
+    padding: 22px 32px 10px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    background: linear-gradient(rgba(11,12,15,.85), rgba(11,12,15,0));
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header p { margin: 4px 0 0; color: #bdc3c7; font-size: 13px; max-width: 760px; }
+  .controls { margin-left: auto; display: flex; gap: 10px; align-items: center; font-size: 13px; }
+  .controls button, .controls label {
+    background: rgba(17,18,22,.8); color: #fcfdfd; border: 1px solid rgba(255,255,255,.1);
+    border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer;
+  }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 28px; padding: 16px 32px 40px; }
+
+  /* Ventana simulada de Kate con el esquema Carl */
+  .win {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55); overflow: visible; position: relative;
+    color: var(--fg);
+  }
+  .titlebar {
+    height: 36px; display: flex; align-items: center; padding: 0 12px; gap: 8px;
+    font-size: 13px; color: var(--fg-dim); border-bottom: 1px solid var(--border);
+  }
+  .titlebar .dots { margin-left: auto; display: flex; gap: 8px; }
+  .titlebar .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--fg-dim); opacity: .35; }
+  .editor { padding: 20px 22px 150px; font-size: 15px; line-height: 1.7; position: relative; }
+  .caret { display: inline-block; width: 1.5px; height: 1.15em; background: var(--fg); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .anchor { position: relative; display: inline-block; }
+  .tag {
+    position: absolute; top: -13px; left: 16px; z-index: 2; font-size: 12px; font-weight: 600;
+    background: var(--accent); color: #fff; padding: 3px 10px; border-radius: 20px;
+  }
+  .desc { padding: 0 22px 18px; font-size: 13px; color: var(--fg-dim); line-height: 1.55; }
+  .desc b { color: var(--fg); }
+
+  /* --- Panel común --- */
+  .popup {
+    position: absolute; left: -6px; top: calc(100% + 6px); display: flex; z-index: 5;
+    font-family: var(--font); user-select: none; white-space: nowrap;
+  }
+  .cand { display: flex; align-items: baseline; cursor: pointer; }
+  .cand .n { color: var(--fg-dim); }
+  .cand .c { color: var(--fg); }
+
+  /* A · Breeze translúcido */
+  .a {
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border); border-radius: 10px; padding: 5px; gap: 2px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.04) inset;
+  }
+  .a .cand { padding: 6px 11px 7px; border-radius: 6px; gap: 5px; }
+  .a .n { font-size: 11px; }
+  .a .c { font-size: 20px; }
+  .a .cand.on { background: var(--accent); }
+  .a .cand.on .n { color: rgba(255,255,255,.75); }
+  .a .cand.on .c { color: #fff; }
+
+  /* B · Acento suave (estilo lista de Plasma 6) */
+  .b {
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 6px; gap: 3px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.5);
+  }
+  .b .cand { padding: 6px 12px 7px; border-radius: 8px; gap: 6px; border: 1px solid transparent; }
+  .b .n { font-size: 11px; opacity: .8; }
+  .b .c { font-size: 20px; }
+  .b .cand.on {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .b .cand.on .n { color: var(--accent); opacity: 1; }
+  .b .cand.on .c { color: var(--fg); }
+
+  /* C · Compacto */
+  .c-pop {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 3px; gap: 0; box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  }
+  .c-pop .cand { padding: 3px 8px 4px; border-radius: 5px; gap: 3px; }
+  .c-pop .n { font-size: 10px; }
+  .c-pop .c { font-size: 17px; }
+  .c-pop .cand.on { background: var(--accent); }
+  .c-pop .cand.on .n, .c-pop .cand.on .c { color: #fff; }
+
+  /* Picker del atajo: texto de ayuda */
+  .hint { font-size: 13px; color: var(--fg-dim); padding: 6px 10px; }
+
+  footer { padding: 0 32px 40px; color: #bdc3c7; font-size: 13px; line-height: 1.6; max-width: 980px; }
+  footer code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; }
+  kbd { font: 12px var(--font); border: 1px solid rgba(255,255,255,.25); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Accent Hold · prototipos para KDE (tema Carl)</h1>
+    <p>Prueba cada propuesta con el teclado: <kbd>←</kbd> <kbd>→</kbd> mueven, <kbd>1</kbd>–<kbd>8</kbd> eligen,
+      <kbd>e</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>n</kbd> cambian la letra. Haz clic en una propuesta para darle el foco.
+      Todo lo que ves se puede reproducir con el motor de temas de fcitx5.</p>
+  </div>
+  <div class="controls">
+    <button id="themeBtn">Ver en tema claro</button>
+    <label><input type="checkbox" id="plasmaAccent"> Acento violeta de Plasma</label>
+  </div>
+</header>
+
+<main>
+  <section class="win" data-style="a" tabindex="0">
+    <span class="tag">A · Breeze translúcido</span>
+    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup a"></div></span></div>
+    <div class="desc"><b>Panel translúcido con desenfoque de KWin</b>, igual que los menús y avisos de Plasma.
+      Esquinas de 10 px, borde fino y sombra suave. La variante elegida se rellena con el color de acento.
+      Números pequeños y atenuados, caracteres grandes.</div>
+  </section>
+
+  <section class="win" data-style="b" tabindex="0">
+    <span class="tag">B · Acento suave</span>
+    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup b"></div></span></div>
+    <div class="desc"><b>Como las listas de Plasma 6</b>: la selección es un fondo de acento tenue con contorno,
+      no un bloque sólido. El número de la variante elegida toma el color de acento.
+      Más discreto, más «nativo». Esquinas de 12 px.</div>
+  </section>
+
+  <section class="win" data-style="c-pop" tabindex="0">
+    <span class="tag">C · Compacto</span>
+    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup c-pop"></div></span></div>
+    <div class="desc"><b>Pequeño y opaco</b>, del tamaño de un tooltip. Tapa menos texto y no depende del desenfoque.
+      Selección sólida de acento. Pensado si prefieres algo que casi no se note.</div>
+  </section>
+</main>
+
+<footer>
+  <b>Comunes a las tres:</b> siguen el tema del sistema (oscuro/claro cambian solos con <code>UseDarkTheme</code>)
+  y el color de acento de KDE (<code>UseAccentColor</code>); fuente Noto Sans como el resto del escritorio;
+  una sola fila horizontal junto al cursor de texto, como ahora.<br>
+  <b>Límite de fcitx5:</b> el número siempre va a la izquierda del carácter (no puede ir debajo, como en el original de GNOME)
+  y no hay animación de apertura. El selector del atajo usa el mismo estilo y muestra «Escribe una letra…» antes de las variantes.
+</footer>
+
+<script>
+  const table = {
+    e: ['é','è','ê','ë','ē','ė','ę'], a: ['à','á','â','ä','æ','ã','å','ā'],
+    o: ['ô','ö','ò','ó','œ','ø','õ','ō'], n: ['ñ','ń'],
+  };
+  const state = new Map();
+  document.querySelectorAll('.win').forEach(win => {
+    state.set(win, {base: 'e', index: 0});
+    render(win);
+    win.addEventListener('click', () => win.focus());
+    win.addEventListener('keydown', ev => {
+      const s = state.get(win), list = table[s.base];
+      if (ev.key === 'ArrowRight') s.index = (s.index + 1) % list.length;
+      else if (ev.key === 'ArrowLeft') s.index = (s.index - 1 + list.length) % list.length;
+      else if (/^[1-9]$/.test(ev.key) && +ev.key <= list.length) s.index = +ev.key - 1;
+      else if (table[ev.key]) { s.base = ev.key; s.index = 0; }
+      else return;
+      ev.preventDefault();
+      render(win);
+    });
+  });
+  function render(win) {
+    const s = state.get(win), pop = win.querySelector('.popup');
+    win.querySelector('.letter').textContent = s.base;
+    pop.innerHTML = '';
+    table[s.base].forEach((ch, i) => {
+      const el = document.createElement('div');
+      el.className = 'cand' + (i === s.index ? ' on' : '');
+      el.innerHTML = `<span class="n">${i + 1}</span><span class="c">${ch}</span>`;
+      el.onclick = () => { s.index = i; render(win); };
+      pop.appendChild(el);
+    });
+  }
+  document.getElementById('themeBtn').onclick = e => {
+    const light = document.body.classList.toggle('light');
+    e.target.textContent = light ? 'Ver en tema oscuro' : 'Ver en tema claro';
+  };
+  document.getElementById('plasmaAccent').onchange = e =>
+    document.documentElement.style.setProperty('--accent', e.target.checked ? '#7040ff' : '#3c78ff');
+</script>
+</body>
+</html>

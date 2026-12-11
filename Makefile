@@ -4,6 +4,7 @@
 #   make test         unit tests of the state machine (no fcitx5 needed)
 #   make e2e          end-to-end test against the installed fcitx5 libraries
 #   sudo make install / sudo make uninstall
+#   make theme / make theme-uninstall   (tema visual, sin sudo)
 
 CXX      ?= g++
 CXXFLAGS ?= -O2
@@ -52,7 +53,13 @@ install: build/libaccenthold.so
 uninstall:
 	rm -f $(DESTDIR)$(ADDONDIR)/libaccenthold.so $(DESTDIR)$(DATADIR)/accenthold.conf
 
+theme:
+	python3 design/theme.py
+
+theme-uninstall:
+	python3 design/theme.py --uninstall
+
 clean:
 	rm -rf build
 
-.PHONY: all test e2e install uninstall clean
+.PHONY: all test e2e install uninstall theme theme-uninstall clean
