@@ -354,7 +354,7 @@ void AccentHold::openPicker(AccentHoldState *st) {
     st->pickerVariants_.clear();
     st->pickerIndex_ = 0;
     ic->inputPanel().setCandidateList(nullptr);
-    ic->inputPanel().setAuxUp(Text("Escribe una letra…"));
+    ic->inputPanel().setAuxUp(Text("Type a letter…"));
     ic->updateUserInterface(UserInterfaceComponent::InputPanel);
     st->pickerTimeout_.start(instance_->eventLoop(),
                              std::max(1000, *config_.popupTimeoutMs),

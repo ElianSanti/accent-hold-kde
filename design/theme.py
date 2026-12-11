@@ -123,10 +123,10 @@ def theme_conf(variant, accent, bg, fg, dim):
     content_y = SHADOW + PAD
     bg_slice = SHADOW + RADIUS
     return f"""[Metadata]
-Name=Accent Hold ({'oscuro' if dark else 'claro'})
+Name=Accent Hold ({variant})
 Version=1
-Author=Accent Hold para KDE
-Description=Diseño B, tamaño compacto. Generado desde los colores de KDE.
+Author=Accent Hold for KDE
+Description=Design B, compact size. Generated from the KDE colors.
 ScaleWithDPI=True
 
 [InputPanel]
@@ -252,7 +252,7 @@ def reload_fcitx():
     except (OSError, subprocess.TimeoutExpired):
         ok = False
     if not ok:
-        print("No se pudo recargar fcitx5; reinícialo con: fcitx5 -r -d")
+        print("Could not reload fcitx5; restart it with: fcitx5 -r -d")
 
 
 def install():
@@ -275,7 +275,7 @@ def install():
         "UseAccentColor": "False",
         "Font": f'"{FONT}"',
     })
-    print(f"acento {hexa(accent)[:7]}, esquema actual {current}")
+    print(f"accent {hexa(accent)[:7]}, current scheme {current}")
     reload_fcitx()
 
 
@@ -286,7 +286,7 @@ def uninstall():
         shutil.move(BACKUP, CLASSICUI)
     elif CLASSICUI.exists():
         CLASSICUI.unlink()
-    print("Tema quitado; Classic UI vuelve a su configuración anterior.")
+    print("Theme removed; Classic UI is back to its previous configuration.")
     reload_fcitx()
 
 

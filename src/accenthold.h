@@ -35,34 +35,34 @@ namespace fcitx {
 FCITX_CONFIGURATION(
     AccentHoldConfig,
     Option<bool> pressAndHold{
-        this, "PressAndHold", "Mantener pulsada una letra muestra sus variantes",
+        this, "PressAndHold", "Hold a letter to show its variants",
         true};
     Option<int, IntConstrain> holdMs{this, "HoldMs",
-                                     "Tiempo que hay que mantener la letra (ms)",
+                                     "Hold time (ms)",
                                      400, IntConstrain(150, 2000)};
     Option<bool> pickOnRelease{
         this, "PickOnRelease",
-        "Elegir al soltar la letra (mover con flechas mientras se mantiene)",
+        "Pick on release (move with the arrows while holding the letter)",
         false};
     Option<bool> shortcutEnabled{this, "ShortcutEnabled",
-                                 "Activar el atajo del selector", true};
+                                 "Enable the picker shortcut", true};
     KeyListOption triggerKey{this,
                              "TriggerKey",
-                             "Atajo del selector",
+                             "Picker shortcut",
                              {Key("Control+Super+E")},
                              KeyListConstrain()};
     Option<int, IntConstrain> delayMs{
-        this, "DelayMs", "Retardo antes de abrir el selector del atajo (ms)", 0,
+        this, "DelayMs", "Delay before the shortcut picker opens (ms)", 0,
         IntConstrain(0, 1000)};
     Option<int, IntConstrain> popupTimeoutMs{
-        this, "PopupTimeoutMs", "Cierre automático de la ventana (ms)", 6000,
+        this, "PopupTimeoutMs", "Close the popup automatically after (ms)", 6000,
         IntConstrain(1000, 60000)};
     Option<std::vector<std::string>> layouts{
         this, "Layouts",
-        "Distribuciones donde está activo (vacío = todas), p. ej. keyboard-es",
+        "Active keyboard layouts (empty = all), e.g. keyboard-us",
         {}};
     Option<std::vector<std::string>> accents{
-        this, "Accents", "Caracteres: una línea por letra, p. ej. «e é è ê»",
+        this, "Accents", "Characters: one line per letter, e.g. \"e é è ê\"",
         accenthold::defaultAccentLines()};);
 
 // A one-shot timer that is never destroyed from inside its own callback: the

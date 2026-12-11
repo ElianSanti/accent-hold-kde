@@ -1,37 +1,37 @@
-# Accent Hold para KDE _(accent-hold-kde)_
+# Accent Hold for KDE _(accent-hold-kde)_
 
-Mantén pulsada una letra para escribir acentos en KDE Plasma (Wayland). Adaptación de Accent Hold para fcitx5.
+Hold a letter to type accented characters in KDE Plasma (Wayland). A port of Accent Hold to fcitx5.
 
-Mantén pulsada `e` y aparecen `é è ê ë ē ė ę`. Eliges con `1`–`9`, con las
-flechas y `Enter`, o con un clic. Si solo pulsas la letra, se escribe normal.
+Hold `e` and `é è ê ë ē ė ę` appear. Pick one with `1`–`9`, with the arrows
+and `Enter`, or with a click. A quick tap types the plain letter.
 
-- [Contexto](#contexto)
-- [Instalación](#instalación)
-- [Uso](#uso)
-- [Configuración](#configuración)
-- [Desinstalar](#desinstalar)
-- [Mantenedor](#mantenedor)
-- [Agradecimientos](#agradecimientos)
-- [Licencia](#licencia)
+- [Background](#background)
+- [Install](#install)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Uninstall](#uninstall)
+- [Maintainer](#maintainer)
+- [Thanks](#thanks)
+- [License](#license)
 
-## Contexto
+## Background
 
-[Accent Hold](https://github.com/d101c/accent-hold) es una extensión de GNOME
-Shell. Este proyecto replica sus reglas en Plasma como módulo de **fcitx5**,
-el método de entrada que KDE integra en Wayland. Los detalles de la
-adaptación están en [docs/DETALLES.md](docs/DETALLES.md).
+[Accent Hold](https://github.com/d101c/accent-hold) is a GNOME Shell
+extension. This project brings the same rules to Plasma as a **fcitx5**
+module, fcitx5 being the input method KDE integrates on Wayland. How the
+port works is described in [docs/DETAILS.md](docs/DETAILS.md).
 
-## Instalación
+## Install
 
-### Requisitos
+### Requirements
 
-- KDE Plasma 6 en una sesión **Wayland**.
-- Una distribución con `apt` y Plasma 6, como Ubuntu 25.04 o posterior o
-  Debian 13. Probado en Ubuntu 26.04 con Plasma 6.6.
-- fcitx5 5.1 o posterior. El script lo instala.
-- Que no haya otro método de entrada activo, como IBus.
+- KDE Plasma 6 in a **Wayland** session.
+- A distribution with `apt` and Plasma 6, such as Ubuntu 25.04 or later or
+  Debian 13. Tested on Ubuntu 26.04 with Plasma 6.6.
+- fcitx5 5.1 or later. The install script installs it.
+- No other input method running, such as IBus.
 
-### Instalación rápida
+### Quick install
 
 ```bash
 git clone https://github.com/ElianSanti/accent-hold-kde.git
@@ -39,20 +39,19 @@ cd accent-hold-kde
 ./install.sh
 ```
 
-El script pide `sudo` para `apt` y para copiar el módulo al sistema. Hace lo
-siguiente:
-1. Instala fcitx5 y las dependencias de compilación.
-2. Compila el módulo y ejecuta las pruebas.
-3. Lo instala.
-4. Activa fcitx5 en KWin.
-5. Aplica el tema visual.
+The script asks for `sudo` to run `apt` and to copy the module into the
+system. It does the following:
+1. Installs fcitx5 and the build dependencies.
+2. Builds the module and runs the tests.
+3. Installs it.
+4. Sets fcitx5 as the KWin input method.
+5. Applies the visual theme.
 
-No hace falta cerrar sesión.
+You do not need to log out.
 
-Para conservar el aspecto por defecto de fcitx5, ejecuta
-`./install.sh --no-theme`.
+To keep the default fcitx5 look, run `./install.sh --no-theme`.
 
-### Instalación manual
+### Manual install
 
 ```bash
 sudo apt install build-essential pkg-config fcitx5 kde-config-fcitx5 \
@@ -60,66 +59,65 @@ sudo apt install build-essential pkg-config fcitx5 kde-config-fcitx5 \
     libfcitx5core-dev libfcitx5config-dev libfcitx5utils-dev
 make && make test
 sudo make install
-make theme            # opcional
+make theme            # optional
 ```
 
-Después, en **Configuración del sistema ▸ Teclado ▸ Teclado virtual**, elige
-**Fcitx 5** y pulsa **Aplicar**.
+Then go to **System Settings ▸ Keyboard ▸ Virtual Keyboard**, select
+**Fcitx 5** and click **Apply**.
 
-## Uso
+## Usage
 
-| Tecla | Acción |
+| Key | Action |
 |---|---|
-| Mantener una letra (400 ms) | Abre sus variantes |
-| `1`–`9` o clic | Elige esa variante |
-| `←` `→` / `Tab` y `Enter` | Mueve la selección y la elige |
-| `Espacio` | Cierra y escribe un espacio |
-| `Esc` | Cierra y deja la letra sin acento |
-| `Shift` + letra | Variantes en mayúscula |
-| `Ctrl+Super+E` | Abre el selector sin mantener la tecla |
+| Hold a letter (400 ms) | Opens its variants |
+| `1`–`9` or click | Picks that variant |
+| `←` `→` / `Tab`, then `Enter` | Moves the selection and picks it |
+| `Space` | Closes and types a space |
+| `Esc` | Closes and keeps the plain letter |
+| `Shift` + letter | Uppercase variants |
+| `Ctrl+Super+E` | Opens the picker without holding a key |
 
-## Configuración
+## Configuration
 
-1. Abre el panel de fcitx5. No aparece en el menú de Configuración del
-   sistema, así que ábrelo con este comando:
+1. Open the fcitx5 settings panel. It is not listed in the System Settings
+   menu, so open it with this command:
    ```bash
    systemsettings kcm_fcitx5
    ```
-2. Pulsa **Configurar complementos…**.
-3. Busca **Accent Hold** y pulsa su icono de configuración.
+2. Click **Configure addons…**.
+3. Find **Accent Hold** and click its settings button.
 
-Opciones disponibles:
-- Tiempo de pulsación.
-- Elegir al soltar la letra.
-- El atajo del selector y su retardo.
-- El cierre automático.
-- Las distribuciones de teclado donde está activo.
-- La tabla de caracteres, una línea por letra: `e é è ê ë`.
+Available options:
+- Hold time.
+- Pick on release.
+- The picker shortcut and its delay.
+- The automatic close delay.
+- The keyboard layouts where it is active.
+- The character table, one line per letter: `e é è ê ë`.
 
-Los cambios se guardan en `~/.config/fcitx5/conf/accenthold.conf`.
+Settings are saved in `~/.config/fcitx5/conf/accenthold.conf`.
 
-Para cambiar el aspecto (colores, esquinas, tamaño), edita
-[`design/theme.py`](design/theme.py) y ejecuta `make theme`. Ejecuta
-`make theme` también si cambias el color de acento o el esquema de colores
-de KDE.
+To change the look (colors, corners, size), edit
+[`design/theme.py`](design/theme.py) and run `make theme`. Also run
+`make theme` after you change the KDE accent color or color scheme.
 
-## Desinstalar
+## Uninstall
 
 ```bash
 ./install.sh --uninstall
 ```
 
-## Mantenedor
+## Maintainer
 
 [@ElianSanti](https://github.com/ElianSanti)
 
-## Agradecimientos
+## Thanks
 
-- [Accent Hold](https://github.com/d101c/accent-hold) de d101c (Julien
-  Griffit), el diseño y las reglas originales.
-- [gnome-accent-hold](https://github.com/manux81/gnome-accent-hold) de
-  Manuele Conti, la técnica de mantener pulsada la tecla.
+- [Accent Hold](https://github.com/d101c/accent-hold) by d101c (Julien
+  Griffit), for the original design and rules.
+- [gnome-accent-hold](https://github.com/manux81/gnome-accent-hold) by
+  Manuele Conti, for the press-and-hold technique.
 
-## Licencia
+## License
 
-[GPL-2.0-or-later](LICENSE), como el original.
+[GPL-2.0-or-later](LICENSE), like the original.

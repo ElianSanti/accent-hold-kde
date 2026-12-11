@@ -22,7 +22,7 @@ PACKAGES=(
 )
 
 step() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33mAviso:\033[0m %s\n' "$*" >&2; }
+warn() { printf '\033[1;33mWarning:\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
 kwin_im() {
@@ -35,7 +35,7 @@ kwin_im() {
 # restart itself when KWin launched it).
 restart_fcitx() {
     if ! command -v qdbus6 >/dev/null || [[ "${XDG_SESSION_TYPE:-}" != wayland ]]; then
-        warn "Cierra sesión y vuelve a entrar para cargar los cambios."
+        warn "Log out and back in to load the changes."
         return
     fi
     kwin_im false || true
@@ -45,54 +45,54 @@ restart_fcitx() {
         qdbus6 org.fcitx.Fcitx5 /controller >/dev/null 2>&1 && return
         sleep 0.5
     done
-    warn "fcitx5 no arrancó; cierra sesión y vuelve a entrar."
+    warn "fcitx5 did not start; log out and back in."
 }
 
-[[ $EUID -ne 0 ]] || die "Ejecútalo sin sudo: ./install.sh"
+[[ $EUID -ne 0 ]] || die "Run it without sudo: ./install.sh"
 
 if [[ "${1:-}" == "--uninstall" ]]; then
-    step "Quitando el tema"
+    step "Removing the theme"
     python3 design/theme.py --uninstall || true
-    step "Quitando el módulo (sudo)"
+    step "Removing the module (sudo)"
     sudo make uninstall
     restart_fcitx
     echo
-    echo "Listo. fcitx5 sigue instalado; para quitarlo:"
+    echo "Done. fcitx5 is still installed; to remove it:"
     echo "  sudo apt remove fcitx5 fcitx5-frontend-* kde-config-fcitx5"
     exit 0
 fi
 
-command -v apt-get >/dev/null || die "Este script es para Ubuntu/Debian (apt). Mira el README para otras distribuciones."
-[[ "${XDG_SESSION_TYPE:-}" == wayland ]] || warn "No estás en una sesión Wayland; el módulo está pensado para Plasma en Wayland."
-[[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] || warn "No estás en KDE Plasma."
+command -v apt-get >/dev/null || die "This script is for Ubuntu/Debian (apt). See the README for other distributions."
+[[ "${XDG_SESSION_TYPE:-}" == wayland ]] || warn "This is not a Wayland session; the module is meant for Plasma on Wayland."
+[[ "${XDG_CURRENT_DESKTOP:-}" == *KDE* ]] || warn "This is not KDE Plasma."
 
-step "Instalando dependencias (sudo)"
+step "Installing dependencies (sudo)"
 sudo apt-get install -y "${PACKAGES[@]}"
 
-step "Compilando y probando"
+step "Building and testing"
 make
 make test
 make e2e
 
-step "Instalando el módulo (sudo)"
+step "Installing the module (sudo)"
 sudo make install
 
-step "Activando fcitx5 como método de entrada de KWin"
+step "Setting fcitx5 as the KWin input method"
 current=$(kreadconfig6 --file kwinrc --group Wayland --key InputMethod 2>/dev/null || true)
 if [[ "$current" != "$FCITX_DESKTOP" ]]; then
-    [[ -z "$current" ]] || warn "Se reemplaza el método de entrada anterior: $current"
+    [[ -z "$current" ]] || warn "Replacing the previous input method: $current"
     kwriteconfig6 --file kwinrc --group Wayland --key InputMethod "$FCITX_DESKTOP"
     qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 fi
 restart_fcitx
 
 if [[ "${1:-}" != "--no-theme" ]]; then
-    step "Aplicando el tema (colores de KDE)"
+    step "Applying the theme (KDE colors)"
     python3 design/theme.py
 fi
 
 cat <<'EOF'
 
-Listo. Mantén pulsada una letra como «e» en cualquier campo de texto.
-Configuración: systemsettings kcm_fcitx5 → Complementos → Accent Hold
+Done. Hold a letter such as "e" in any text field.
+Settings: systemsettings kcm_fcitx5 → Configure addons… → Accent Hold
 EOF

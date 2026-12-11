@@ -4,7 +4,7 @@
 #   make test         unit tests of the state machine (no fcitx5 needed)
 #   make e2e          end-to-end test against the installed fcitx5 libraries
 #   sudo make install / sudo make uninstall
-#   make theme / make theme-uninstall   (tema visual, sin sudo)
+#   make theme / make theme-uninstall   (visual theme, no sudo)
 
 CXX      ?= g++
 CXXFLAGS ?= -O2

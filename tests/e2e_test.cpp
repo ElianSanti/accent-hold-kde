@@ -246,7 +246,7 @@ int main() {
         check(send(ic.get(), FcitxKey_e, 18,
                    KeyStates{KeyState::Ctrl, KeyState::Super}),
               "shortcut swallowed");
-        check(ic->inputPanel().auxUp().toString() == "Escribe una letra…",
+        check(ic->inputPanel().auxUp().toString() == "Type a letter…",
               "picker asks for a letter");
         check(send(ic.get(), FcitxKey_o, 24), "letter swallowed");
         check(listSize(ic.get()) == 8, "picker shows the variants of o");

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Accent Hold · prototipos de diseño</title>
+<title>Accent Hold · design prototypes</title>
 <style>
-  /* Colores del esquema Carl de KDE (kdeglobals) y su tema de Plasma. */
+  /* Colors of the KDE Carl color scheme (kdeglobals) and its Plasma theme. */
   :root {
     --accent: #3c78ff;          /* Colors:Selection BackgroundNormal */
     --accent-plasma: #7040ff;   /* Carl plasma DecorationFocus */
@@ -42,7 +42,7 @@
   }
   main { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 28px; padding: 16px 32px 40px; }
 
-  /* Ventana simulada de Kate con el esquema Carl */
+  /* Simulated Kate window with the Carl scheme */
   .win {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
     box-shadow: 0 18px 50px rgba(0,0,0,.55); overflow: visible; position: relative;
@@ -65,7 +65,7 @@
   .desc { padding: 0 22px 18px; font-size: 13px; color: var(--fg-dim); line-height: 1.55; }
   .desc b { color: var(--fg); }
 
-  /* --- Panel común --- */
+  /* --- Shared panel --- */
   .popup {
     position: absolute; left: -6px; top: calc(100% + 6px); display: flex; z-index: 5;
     font-family: var(--font); user-select: none; white-space: nowrap;
@@ -74,7 +74,7 @@
   .cand .n { color: var(--fg-dim); }
   .cand .c { color: var(--fg); }
 
-  /* A · Breeze translúcido */
+  /* A · Translucent Breeze */
   .a {
     background: color-mix(in srgb, var(--surface) 80%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
@@ -88,7 +88,7 @@
   .a .cand.on .n { color: rgba(255,255,255,.75); }
   .a .cand.on .c { color: #fff; }
 
-  /* B · Acento suave (estilo lista de Plasma 6) */
+  /* B · Soft accent (Plasma 6 list style) */
   .b {
     background: color-mix(in srgb, var(--surface) 86%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
@@ -105,7 +105,7 @@
   .b .cand.on .n { color: var(--accent); opacity: 1; }
   .b .cand.on .c { color: var(--fg); }
 
-  /* C · Compacto */
+  /* C · Compact */
   .c-pop {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
     padding: 3px; gap: 0; box-shadow: 0 6px 18px rgba(0,0,0,.4);
@@ -116,7 +116,7 @@
   .c-pop .cand.on { background: var(--accent); }
   .c-pop .cand.on .n, .c-pop .cand.on .c { color: #fff; }
 
-  /* Picker del atajo: texto de ayuda */
+  /* Shortcut picker: hint text */
   .hint { font-size: 13px; color: var(--fg-dim); padding: 6px 10px; }
 
   footer { padding: 0 32px 40px; color: #bdc3c7; font-size: 13px; line-height: 1.6; max-width: 980px; }
@@ -127,51 +127,51 @@
 <body>
 <header>
   <div>
-    <h1>Accent Hold · prototipos para KDE (tema Carl)</h1>
-    <p>Prueba cada propuesta con el teclado: <kbd>←</kbd> <kbd>→</kbd> mueven, <kbd>1</kbd>–<kbd>8</kbd> eligen,
-      <kbd>e</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>n</kbd> cambian la letra. Haz clic en una propuesta para darle el foco.
-      Todo lo que ves se puede reproducir con el motor de temas de fcitx5.</p>
+    <h1>Accent Hold · prototypes for KDE (Carl theme)</h1>
+    <p>Try each proposal with the keyboard: <kbd>←</kbd> <kbd>→</kbd> move, <kbd>1</kbd>–<kbd>8</kbd> pick,
+      <kbd>e</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>n</kbd> change the letter. Click a proposal to give it the focus.
+      Everything shown here can be reproduced with the fcitx5 theme engine.</p>
   </div>
   <div class="controls">
-    <button id="themeBtn">Ver en tema claro</button>
-    <label><input type="checkbox" id="plasmaAccent"> Acento violeta de Plasma</label>
+    <button id="themeBtn">Show light theme</button>
+    <label><input type="checkbox" id="plasmaAccent"> Plasma violet accent</label>
   </div>
 </header>
 
 <main>
   <section class="win" data-style="a" tabindex="0">
-    <span class="tag">A · Breeze translúcido</span>
-    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
-    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup a"></div></span></div>
-    <div class="desc"><b>Panel translúcido con desenfoque de KWin</b>, igual que los menús y avisos de Plasma.
-      Esquinas de 10 px, borde fino y sombra suave. La variante elegida se rellena con el color de acento.
-      Números pequeños y atenuados, caracteres grandes.</div>
+    <span class="tag">A · Translucent Breeze</span>
+    <div class="titlebar">notes.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">The meeting is on Wednesday at the caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup a"></div></span></div>
+    <div class="desc"><b>Translucent panel with KWin blur</b>, like Plasma menus and notifications.
+      10 px corners, a thin border and a soft shadow. The selected variant is filled with the accent color.
+      Small, dimmed numbers and large characters.</div>
   </section>
 
   <section class="win" data-style="b" tabindex="0">
-    <span class="tag">B · Acento suave</span>
-    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
-    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup b"></div></span></div>
-    <div class="desc"><b>Como las listas de Plasma 6</b>: la selección es un fondo de acento tenue con contorno,
-      no un bloque sólido. El número de la variante elegida toma el color de acento.
-      Más discreto, más «nativo». Esquinas de 12 px.</div>
+    <span class="tag">B · Soft accent</span>
+    <div class="titlebar">notes.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">The meeting is on Wednesday at the caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup b"></div></span></div>
+    <div class="desc"><b>Like Plasma 6 lists</b>: the selection is a faint accent background with an outline,
+      not a solid block. The number of the selected variant takes the accent color.
+      Quieter and more "native". 12 px corners.</div>
   </section>
 
   <section class="win" data-style="c-pop" tabindex="0">
-    <span class="tag">C · Compacto</span>
-    <div class="titlebar">notas.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
-    <div class="editor">La reunión es el miércoles en el caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup c-pop"></div></span></div>
-    <div class="desc"><b>Pequeño y opaco</b>, del tamaño de un tooltip. Tapa menos texto y no depende del desenfoque.
-      Selección sólida de acento. Pensado si prefieres algo que casi no se note.</div>
+    <span class="tag">C · Compact</span>
+    <div class="titlebar">notes.txt — Kate<span class="dots"><i></i><i></i><i></i></span></div>
+    <div class="editor">The meeting is on Wednesday at the caf<span class="anchor"><span class="letter">e</span><span class="caret"></span><div class="popup c-pop"></div></span></div>
+    <div class="desc"><b>Small and opaque</b>, the size of a tooltip. It covers less text and does not rely on blur.
+      Solid accent selection. For when you want something you barely notice.</div>
   </section>
 </main>
 
 <footer>
-  <b>Comunes a las tres:</b> siguen el tema del sistema (oscuro/claro cambian solos con <code>UseDarkTheme</code>)
-  y el color de acento de KDE (<code>UseAccentColor</code>); fuente Noto Sans como el resto del escritorio;
-  una sola fila horizontal junto al cursor de texto, como ahora.<br>
-  <b>Límite de fcitx5:</b> el número siempre va a la izquierda del carácter (no puede ir debajo, como en el original de GNOME)
-  y no hay animación de apertura. El selector del atajo usa el mismo estilo y muestra «Escribe una letra…» antes de las variantes.
+  <b>Shared by all three:</b> they follow the system theme (dark and light switch on their own with <code>UseDarkTheme</code>)
+  and the KDE accent color; Noto Sans like the rest of the desktop;
+  a single horizontal row next to the text cursor.<br>
+  <b>fcitx5 limit:</b> the number is always left of the character (it cannot go below it, as in the GNOME original)
+  and there is no opening animation. The shortcut picker uses the same style and shows "Type a letter…" before the variants.
 </footer>
 
 <script>
@@ -209,7 +209,7 @@
   }
   document.getElementById('themeBtn').onclick = e => {
     const light = document.body.classList.toggle('light');
-    e.target.textContent = light ? 'Ver en tema oscuro' : 'Ver en tema claro';
+    e.target.textContent = light ? 'Show dark theme' : 'Show light theme';
   };
   document.getElementById('plasmaAccent').onchange = e =>
     document.documentElement.style.setProperty('--accent', e.target.checked ? '#7040ff' : '#3c78ff');
