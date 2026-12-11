@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Accent Hold · prototipos de diseño</title>
 <style>
-  /* Colores leídos de tu sistema: esquema Carl (kdeglobals) y tema de Plasma Carl. */
+  /* Colores del esquema Carl de KDE (kdeglobals) y su tema de Plasma. */
   :root {
     --accent: #3c78ff;          /* Colors:Selection BackgroundNormal */
     --accent-plasma: #7040ff;   /* Carl plasma DecorationFocus */
@@ -25,7 +25,8 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: var(--font); color: #fcfdfd;
-    background: #0b0c0f url("file:///home/elian/.local/share/wallpapers/Carl/contents/images/3840x2160.png") center/cover fixed;
+    background: radial-gradient(ellipse at 20% 0%, #26304f 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 100%, #2a1f4d 0%, transparent 50%), #0b0c0f fixed;
     min-height: 100vh;
   }
   header {
