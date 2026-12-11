@@ -242,10 +242,17 @@ def set_classicui(values):
 
 
 def reload_fcitx():
+    # `fcitx5-remote -r` only reloads the global config, not the addons:
+    # ask fcitx5 to reload Classic UI itself.
+    cmd = ["gdbus", "call", "--session", "--dest", "org.fcitx.Fcitx5",
+           "--object-path", "/controller", "--method",
+           "org.fcitx.Fcitx.Controller1.ReloadAddonConfig", "classicui"]
     try:
-        subprocess.run(["fcitx5-remote", "-r"], check=False, timeout=5)
+        ok = subprocess.run(cmd, capture_output=True, timeout=5).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
-        print("Reinicia fcitx5 para ver el tema (fcitx5 -r -d).")
+        ok = False
+    if not ok:
+        print("No se pudo recargar fcitx5; reinícialo con: fcitx5 -r -d")
 
 
 def install():
